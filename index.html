@@ -91,9 +91,9 @@ button:disabled{opacity:.6;cursor:wait}
       </div>
 
       <div class="price-row">
-        <span class="price" id="priceLabel">49 LYD</span>
-        <span class="price-old" id="oldPriceLabel">69 LYD</span>
-        <span class="save">توفير 20 LYD</span>
+        <span class="price" id="priceLabel">69 LYD</span>
+        <span class="price-old" id="oldPriceLabel">99 LYD</span>
+        <span class="save">توفير 30 LYD</span>
       </div>
 
       <div class="desc">
@@ -113,8 +113,8 @@ button:disabled{opacity:.6;cursor:wait}
           <input id="name" type="text" placeholder="مثال: محمد أحمد" required autocomplete="name">
         </div>
         <div class="field">
-          <label for="phone">رقم الهاتف</label>
-          <input id="phone" type="tel" placeholder="09X XXX XXXX" required inputmode="tel" autocomplete="tel" dir="ltr">
+          <label for="phone">رقم الهاتف (10 أرقام)</label>
+          <input id="phone" type="tel" placeholder="0912345678" required inputmode="numeric" autocomplete="tel" dir="ltr" maxlength="10">
         </div>
         <div class="field">
           <label for="address">العنوان الكامل</label>
@@ -130,14 +130,12 @@ button:disabled{opacity:.6;cursor:wait}
 
 <script>
 (function(){
-  /* ====== غيّر السعر من هنا فقط ====== */
   var PRICE = 69;
   var OLD_PRICE = 99;
   var PRODUCT_SLUG = 'kashik-koirat-lahm-ly';
   var PRODUCT_NAME = 'كشيك كويرات اللحم – أداة عملية للمطبخ';
   var CURRENCY = 'LYD';
 
-  /* ====== API ليبيا (Apps Script) ====== */
   var API = 'https://script.google.com/macros/s/AKfycbw2A2KwL5RlX4Vn0kzRCBXjrFdN9Fuapmh_5Sj26AfEMZZ_99_9B2Vs0srxlQzpqUwk-g/exec';
 
   var loadedAt = Date.now();
@@ -148,7 +146,6 @@ button:disabled{opacity:.6;cursor:wait}
   var btn = document.getElementById('submitBtn');
   var errEl = document.getElementById('error');
 
-  /* Sync prices on page */
   document.getElementById('priceLabel').textContent = PRICE + ' ' + CURRENCY;
   document.getElementById('oldPriceLabel').textContent = OLD_PRICE + ' ' + CURRENCY;
 
@@ -160,12 +157,11 @@ button:disabled{opacity:.6;cursor:wait}
     el.classList.add('active');
   };
 
-  function normalizePhone(raw){
-    var s = String(raw || '').replace(/\D/g, '');
-    if (s.indexOf('00218') === 0) s = s.slice(5);
-    else if (s.indexOf('218') === 0 && s.length === 12) s = s.slice(3);
-    return s;
-  }
+  // منع الحروف والمسافات + 10 أرقام كحد أقصى
+  phoneEl.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g, '').slice(0, 10);
+  });
+
   function formatPhone(d){ return '+218' + d; }
 
   function genOrderId(){
@@ -185,14 +181,20 @@ button:disabled{opacity:.6;cursor:wait}
     errEl.textContent = '';
 
     var name = nameEl.value.trim().replace(/\s+/g, ' ');
-    var phoneDigits = normalizePhone(phoneEl.value);
+    var phoneDigits = phoneEl.value.replace(/\D/g, '');
     var address = addressEl.value.trim();
 
     if (name.length < 2) { errEl.textContent = 'اكتب اسمك الكامل'; nameEl.focus(); return; }
-    if (!/^9[1-5]\d{7}$/.test(phoneDigits)) {
-      errEl.textContent = 'رقم الهاتف لازم 9 أرقام ويبدا بـ 91، 92، 93، 94 ولا 95';
+
+    // الشرط الوحيد: 10 أرقام بالضبط
+    if (!/^\d{10}$/.test(phoneDigits)) {
+      errEl.textContent = 'رقم الهاتف لازم يكون 10 أرقام (مثال: 0912345678)';
       phoneEl.focus(); return;
     }
+
+    // نشيلو الصفر من البداية باش الباك اند يقبلو (+2189XXXXXXXX)
+    phoneDigits = phoneDigits.replace(/^0/, '');
+
     if (!address) { errEl.textContent = 'اكتب العنوان الكامل'; addressEl.focus(); return; }
 
     btn.disabled = true;
