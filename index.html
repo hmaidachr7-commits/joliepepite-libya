@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>كشيك كويرات اللحم – أداة عملية للمطبخ | Jolie Pépite ليبيا</title>
+<style>
+:root{
+  --cream:#FDF4EE; --maroon:#7A1E3A; --gold:#C89B4B; --pink:#F7B8C8;
+  --text:#3A1C26; --muted:#8C6A76; --line:rgba(122,30,58,.12);
+  --ok:#1F7A4D; --ok-bg:#E4F4EA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Segoe UI',Tahoma,'Noto Kufi Arabic',system-ui,sans-serif;
+  background:linear-gradient(180deg,#FDF4EE 0%,#FBE3E9 100%);
+  color:var(--text);min-height:100vh;padding:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:480px;margin:0 auto}
+.card{background:#fff;border-radius:22px;box-shadow:0 10px 35px rgba(122,30,58,.14);overflow:hidden}
+.hero{position:relative;aspect-ratio:1;background:var(--cream)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:14px;right:14px;background:var(--maroon);color:#fff;padding:6px 14px;border-radius:30px;font-size:.78rem;font-weight:800}
+.thumbs{display:flex;gap:8px;padding:10px 14px 0;overflow-x:auto}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--line);cursor:pointer;flex:0 0 auto}
+.thumbs img.active{border-color:var(--maroon)}
+.body{padding:18px 20px 22px}
+h1{font-size:1.18rem;font-weight:800;color:var(--maroon);line-height:1.4;margin-bottom:6px}
+.sub{font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.points{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.point{background:#FFF6F8;border:1px solid var(--line);color:var(--maroon);font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:20px}
+.price-row{display:flex;align-items:baseline;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.price{font-size:1.75rem;font-weight:800;color:var(--maroon)}
+.price-old{font-size:.95rem;color:var(--muted);text-decoration:line-through}
+.save{font-size:.75rem;font-weight:800;background:var(--ok-bg);color:var(--ok);padding:3px 8px;border-radius:20px}
+.desc{font-size:.86rem;color:var(--text);margin-bottom:16px;line-height:1.75}
+.desc ul{margin:8px 0 0 0;padding-right:18px}
+.desc li{margin-bottom:4px}
+form{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.82rem;font-weight:700;color:var(--text)}
+.field input,.field textarea{
+  width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;
+  font-family:inherit;font-size:.95rem;background:#fff;color:var(--text);outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.field input:focus,.field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(247,184,200,.3)}
+.field textarea{min-height:82px;resize:vertical}
+button{
+  margin-top:6px;padding:15px;background:linear-gradient(135deg,#7A1E3A,#5E1630);
+  color:#fff;border:0;border-radius:14px;font-family:inherit;font-size:1rem;font-weight:800;
+  cursor:pointer;transition:all .15s;
+}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px rgba(122,30,58,.25)}
+button:disabled{opacity:.6;cursor:wait}
+.cod-note{text-align:center;font-size:.78rem;color:var(--muted);margin-top:6px}
+.error{color:#B3261E;font-size:.83rem;min-height:20px;margin-top:4px;text-align:center}
+.success{text-align:center;padding:44px 20px}
+.success .icon{
+  width:74px;height:74px;border-radius:50%;background:var(--ok-bg);color:var(--ok);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
+  font-size:2.2rem;font-weight:800;
+}
+.success h2{color:var(--ok);margin-bottom:6px;font-size:1.2rem}
+.success p{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="hero">
+      <img id="mainImg" src="assets/img/meatball-1.jpg" alt="كشيك كويرات اللحم — ستانلس ستيل">
+      <span class="badge">هدية معرفة 🎁</span>
+    </div>
+    <div class="thumbs">
+      <img src="assets/img/meatball-1.jpg" class="active" onclick="switchImg(this)" alt="كشيك كويرات اللحم">
+      <img src="assets/img/meatball-2.jpg" onclick="switchImg(this)" alt="تفاصيل أداة كويرات اللحم">
+    </div>
+
+    <div class="body" id="bodyEl">
+      <h1>كشيك كويرات اللحم – أداة عملية للمطبخ</h1>
+      <p class="sub">شكّلي كويرات اللحم بسرعة وبحجم متساوي — بلا ما توسخي يديك!</p>
+
+      <div class="points">
+        <span class="point">ستانلس ستيل عالي الجودة</span>
+        <span class="point">متين ويدوم طويل</span>
+        <span class="point">مقبض مريح</span>
+        <span class="point">فتحة عملية</span>
+      </div>
+
+      <div class="price-row">
+        <span class="price" id="priceLabel">49 LYD</span>
+        <span class="price-old" id="oldPriceLabel">69 LYD</span>
+        <span class="save">توفير 20 LYD</span>
+      </div>
+
+      <div class="desc">
+        <strong>علاش لازم تكون عندك في الدار؟</strong>
+        <ul>
+          <li>تشكّل كويرات لحم متساوية في الحجم في ثواني.</li>
+          <li>مصنوع من الستانلس ستيل عالي الجودة، ما يصدّاش وسهل التنظيف.</li>
+          <li>مقبض مريح يخلي الاستعمال ساهل لكل واحدة.</li>
+          <li>مناسب لكويرات اللحم، الكفتة، الشوربة، الأرز، والصلصات.</li>
+          <li>هدية عملية ومفيدة لكل بيت في ليبيا 🎁🇱🇾</li>
+        </ul>
+      </div>
+
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label for="name">الاسم الكامل</label>
+          <input id="name" type="text" placeholder="مثال: محمد أحمد" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="phone">رقم الهاتف</label>
+          <input id="phone" type="tel" placeholder="09X XXX XXXX" required inputmode="tel" autocomplete="tel" dir="ltr">
+        </div>
+        <div class="field">
+          <label for="address">العنوان الكامل</label>
+          <textarea id="address" placeholder="المدينة، الحي، الشارع، أقرب نقطة معروفة..." required></textarea>
+        </div>
+        <button type="submit" id="submitBtn">اطلب الآن — الدفع عند الاستلام</button>
+        <p class="cod-note">🚚 التوصيل لكل المدن • الدفع كاش عند الاستلام</p>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ====== غيّر السعر من هنا فقط ====== */
+  var PRICE = 69;
+  var OLD_PRICE = 99;
+  var PRODUCT_SLUG = 'kashik-koirat-lahm-ly';
+  var PRODUCT_NAME = 'كشيك كويرات اللحم – أداة عملية للمطبخ';
+  var CURRENCY = 'LYD';
+
+  /* ====== API ليبيا (Apps Script) ====== */
+  var API = 'https://script.google.com/macros/s/AKfycbw2A2KwL5RlX4Vn0kzRCBXjrFdN9Fuapmh_5Sj26AfEMZZ_99_9B2Vs0srxlQzpqUwk-g/exec';
+
+  var loadedAt = Date.now();
+  var form = document.getElementById('orderForm');
+  var nameEl = document.getElementById('name');
+  var phoneEl = document.getElementById('phone');
+  var addressEl = document.getElementById('address');
+  var btn = document.getElementById('submitBtn');
+  var errEl = document.getElementById('error');
+
+  /* Sync prices on page */
+  document.getElementById('priceLabel').textContent = PRICE + ' ' + CURRENCY;
+  document.getElementById('oldPriceLabel').textContent = OLD_PRICE + ' ' + CURRENCY;
+
+  window.switchImg = function(el){
+    var src = el.getAttribute('src');
+    var main = document.getElementById('mainImg');
+    if (main && src) main.src = src;
+    document.querySelectorAll('.thumbs img').forEach(function(i){ i.classList.remove('active'); });
+    el.classList.add('active');
+  };
+
+  function normalizePhone(raw){
+    var s = String(raw || '').replace(/\D/g, '');
+    if (s.indexOf('00218') === 0) s = s.slice(5);
+    else if (s.indexOf('218') === 0 && s.length === 12) s = s.slice(3);
+    return s;
+  }
+  function formatPhone(d){ return '+218' + d; }
+
+  function genOrderId(){
+    var d = new Date();
+    var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+    var yy = String(d.getFullYear()).slice(2);
+    var mm = pad(d.getMonth() + 1);
+    var dd = pad(d.getDate());
+    var hh = pad(d.getHours());
+    var mi = pad(d.getMinutes());
+    var rnd = Math.floor(Math.random() * 46656).toString(36).toUpperCase();
+    return 'LY-' + yy + mm + dd + '-' + hh + mi + '-' + ('000' + rnd).slice(-3);
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    errEl.textContent = '';
+
+    var name = nameEl.value.trim().replace(/\s+/g, ' ');
+    var phoneDigits = normalizePhone(phoneEl.value);
+    var address = addressEl.value.trim();
+
+    if (name.length < 2) { errEl.textContent = 'اكتب اسمك الكامل'; nameEl.focus(); return; }
+    if (!/^9[1-5]\d{7}$/.test(phoneDigits)) {
+      errEl.textContent = 'رقم الهاتف لازم 9 أرقام ويبدا بـ 91، 92، 93، 94 ولا 95';
+      phoneEl.focus(); return;
+    }
+    if (!address) { errEl.textContent = 'اكتب العنوان الكامل'; addressEl.focus(); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'جاري تسجيل الطلب...';
+
+    var order = {
+      orderId: genOrderId(),
+      productSlug: PRODUCT_SLUG,
+      productName: PRODUCT_NAME,
+      price: PRICE,
+      currency: CURRENCY,
+      variant: '',
+      sku: '',
+      quantity: 1,
+      name: name,
+      phone: formatPhone(phoneDigits),
+      address: address,
+      country: 'LY',
+      note: '',
+      secret: '',
+      source: '',
+      page: location.href.slice(0, 500),
+      ts: Date.now(),
+      elapsed: Date.now() - loadedAt,
+      hp: ''
+    };
+
+    fetch(API, {
+      method: 'POST',
+      mode: 'no-cors',
+      credentials: 'omit',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(order)
+    }).then(function(){
+      document.getElementById('bodyEl').innerHTML =
+        '<div class="success">' +
+        '<div class="icon">✓</div>' +
+        '<h2>تم استلام طلبك!</h2>' +
+        '<p>فريقنا باش يعيّط عليك قريباً لتأكيد الطلب والعنوان</p>' +
+        '</div>';
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = 'اطلب الآن — الدفع عند الاستلام';
+      errEl.textContent = 'ما قدرناش نسجلو الطلب. تحقق من الإنترنت وعاود جرّب.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
